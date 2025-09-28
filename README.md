@@ -1,114 +1,124 @@
-AI Resume Matcher
+# AI Resume Matcher
 
-AI Resume Matcher is a full-stack application that helps job seekers match their resumes against job descriptions using OpenAI’s LLMs. The app supports both resume uploads (PDF, DOCX, TXT) and manual text input, giving users flexibility in how they provide their information.
+AI Resume Matcher is a full-stack application that helps job seekers match their resumes against job descriptions using OpenAI’s LLMs. The app supports both **resume uploads (PDF, DOCX, TXT)** and **manual text input**, giving users flexibility in how they provide their information.
 
-The backend extracts text from uploaded files, processes it, and interacts with OpenAI (model: GPT-3.5 Turbo). The frontend provides a clean, intuitive UI for uploading or entering resumes and job descriptions.
+The backend extracts text from uploaded files, processes it, and interacts with OpenAI. The frontend provides a clean, intuitive UI for uploading or entering resumes and job descriptions.
 
-🚀 Features
+---
 
-Upload your resume in PDF, DOCX, or TXT format
+## 🚀 Features
 
-Or directly enter resume text into a text area
+* Upload resume in **PDF, DOCX, or TXT** format
+* Or directly enter resume text into a text area
+* Enter **Job Description (JD)**
+* Smart input handling → if text is entered, file upload is disabled (and vice versa)
+* Extracts raw text from files using `pdf-parse` and `mammoth`
+* Sends resume and JD text to OpenAI for matching insights
 
-Enter Job Description (JD)
+---
 
-Smart input handling → if text is entered, file upload is disabled (and vice versa)
+## 🛠️ Tech Stack
 
-Extracts raw text from files using pdf-parse and mammoth
+**Frontend**
 
-Sends resume and JD text to OpenAI for matching insights
+* React + Vite
+* Styled Components / CSS
 
-Uses OpenAI GPT-3.5 Turbo to analyze resumes against job descriptions
+**Backend**
 
-🛠️ Tech Stack
+* Node.js + Express
+* `pdf-parse` and `mammoth` for text extraction
+* OpenAI API integration
 
-Frontend
+**Other**
 
-React + Vite
+* Multer for file uploads
+* REST API architecture
 
-Styled Components / CSS
+---
 
-Backend
+## 📂 Project Structure
 
-Node.js + Express
-
-pdf-parse and mammoth for text extraction
-
-OpenAI API (GPT-3.5 Turbo) for resume–JD comparison
-
-Other
-
-Multer for file uploads
-
-REST API architecture
-
-📂 Project Structure
+```
 AI-Resume-Matcher/
 │── backend/         # Node.js + Express backend
 │── frontend/        # React frontend (Vite)
+```
 
-⚙️ Setup & Installation
+---
 
-Clone the repository:
+## ⚙️ Setup & Installation
 
-git clone https://github.com/priyamvadasingh2511/AI-Resume-Matcher.git
-cd AI-Resume-Matcher
+1. Clone the repository
 
+   ```bash
+   git clone https://github.com/priyamvadasingh2511/AI-Resume-Matcher.git
+   cd AI-Resume-Matcher
+   ```
 
-Install backend dependencies:
+2. Install backend dependencies
 
-cd backend
-npm install
+   ```bash
+   cd backend
+   npm install
+   ```
 
+3. Install frontend dependencies
 
-Install frontend dependencies:
+   ```bash
+   cd ../frontend
+   npm install
+   ```
 
-cd ../frontend
-npm install
+4. Add your **OpenAI API key** in the backend `.env` file
 
+   ```
+   OPENAI_API_KEY=your_api_key_here
+   ```
 
-Add your OpenAI API key in the backend .env file:
+5. Start the backend
 
-OPENAI_API_KEY=your_api_key_here
+   ```bash
+   npm start
+   ```
 
+6. Start the frontend
 
-Start the backend:
+   ```bash
+   npm run dev
+   ```
 
-npm start
+---
 
+## 💡 Usage
 
-Start the frontend:
+1. Upload or paste your **resume**
+2. Upload or paste the **job description**
+3. Click **Comapre**
+4. The app sends data to OpenAI and provides a **relevance analysis**
 
-npm run dev
+---
 
-💡 Usage
+## 📌 Notes
 
-Upload or paste your resume
+* File uploads and text inputs are **mutually exclusive** to prevent conflicts
+* Supports only **PDF, DOCX, and TXT** files for resumes
+* The backend currently integrates with GPT-3.5 Turbo. It can be upgraded to GPT-4 or newer models by changing the model name in the OpenAI API call
+* Mock response: If no OpenAI API key is provided, the app returns a sample response for testing. To get real resume analysis, add your OpenAI API key in the backend .env file
 
-Upload or paste the job description
+---
 
-Click Comapre
+## 🎯 Future Enhancements
 
-The app sends data to OpenAI and provides a relevance analysis
+* Add UI to show match percentage
+* Support multiple resumes and job descriptions
+* Improve file parsing for complex PDF layouts
 
-📌 Notes
+---
 
-File uploads and text inputs are mutually exclusive to prevent conflicts
-
-Supports only PDF, DOCX, and TXT files for resumes
-
-The backend currently integrates with GPT-3.5 Turbo. It can be upgraded to GPT-4 or newer models by changing the model name in the OpenAI API call
-
-Mock response: If no OpenAI API key is provided, the app returns a sample response for testing. To get real resume analysis, add your OpenAI API key in the backend .env file
-
-🎯 Future Enhancements
-
-Add a UI to show match percentage visually
-
-Support multiple resumes and job descriptions
-
-Improve file parsing for complex PDF layouts
-
-🤝 Contributing
+## 🤝 Contributing
 
 Pull requests are welcome! Please open an issue first to discuss major changes.
+
+---
+
